@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szia... 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ff9a9e 50%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 22px;
+            animation: floatUp 5s linear infinite;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.6); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 360px;
+            height: 230px;
+            background: #ff6b8b;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-bottom: 130px solid #ff476f;
+            border-radius: 0 0 15px 15px;
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-top: 120px solid #ff8fa3;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out 0.2s;
+            z-index: 4;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 320px;
+            height: 190px;
+            background: #ffffff;
+            border: 2px dashed #ffb3c1;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            text-align: center;
+        }
+
+        .letter h2 {
+            margin: 0 0 8px 0;
+            color: #d90429;
+            font-size: 20px;
+        }
+
+        .letter p {
+            margin: 0;
+            color: #333333;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .open .letter {
+            transform: translateY(-145px);
+            z-index: 5;
+            height: 310px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .hint {
+            margin-top: 40px;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 15px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="cardContainer" onclick="openEnvelope()">
+        <div class="envelope-wrapper">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="letter">
+                <h2>Szia!</h2>
+                <p>Szeretnénk bocsánatot kérni azért, ami történt. Tényleg sajnáljuk, és nem volt szándékunk megbántani téged.<br><br>Reméljük, hogy idővel sikerül rendezni ezt a helyzetet. Nem várjuk el, hogy azonnal megbocsáss, csak szerettük volna, hogy tudd: őszintén bánjuk a történteket.</p>
+            </div>
+        </div>
+        <div class="hint">💌 Kattints a borítékra...</div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const container = document.getElementById('cardContainer');
+            container.classList.toggle('open');
+        }
+
+        const icons = ['💖', '✨', '🌸', '🤍', '⭐'];
+        setInterval(() => {
+            const elem = document.createElement('div');
+            elem.classList.add('floating-element');
+            elem.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            elem.style.left = Math.random() * window.innerWidth + 'px';
+            elem.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(elem);
+            setTimeout(() => { elem.remove(); }, 6000);
+        }, 350);
+    </script>
+
+</body>
+</html>
